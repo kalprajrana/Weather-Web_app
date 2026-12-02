@@ -5,6 +5,10 @@ const Weather = () => {
     const [city, setCity] = useState('');
     const [weatherData, setWeatherData] = useState(null);
     const [error, setError] = useState('');
+    const [unit, setUnit] = useState('C');
+
+    const formatTemperature = (celsius, fahrenheit) =>
+        `${unit === 'C' ? celsius : fahrenheit}°${unit}`;
 
     useEffect(() => {
         const fetchWeatherData = async () => {
@@ -36,7 +40,22 @@ const Weather = () => {
     return (
         <div className="w-full h-screen bg-[url('https://images.unsplash.com/photo-1544274411-a7afe6230711?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')] bg-cover overflow-hidden">
         <div className="w-full h-full bg-black bg-opacity-35">
-            <h1 className=' text-white text-4xl w-auto font-bold p-10 px-14'>Weather App</h1>
+            <div className='flex flex-wrap items-center justify-between gap-4 px-14 pt-10'>
+                <h1 className='text-white text-4xl w-auto font-bold'>Weather App</h1>
+                <div className='flex items-center gap-2' role='group' aria-label='Temperature unit'>
+                    {['C', 'F'].map((option) => (
+                        <button
+                            key={option}
+                            type='button'
+                            aria-pressed={unit === option}
+                            onClick={() => setUnit(option)}
+                            className={`rounded-full border px-4 py-2 font-semibold transition ${unit === option ? 'border-white bg-white text-black' : 'border-white text-white hover:bg-white hover:bg-opacity-20'}`}
+                        >
+                            °{option}
+                        </button>
+                    ))}
+                </div>
+            </div>
 
             <div className='flex w-full h-full'>
                 <div className=' w-1/2 content-start pt-24 px-28'>
@@ -57,7 +76,7 @@ const Weather = () => {
                         <div className='w-full'>
                             <h2 className=' text-xl font-semiblod flex'>Weather in <p className=' font-bold'> &nbsp;{weatherData.location.name}</p></h2>
                         <div className='text-center'>
-                            <p className=' text-6xl font-semiblod'>{weatherData.current.temp_c}°C</p>
+                            <p className=' text-6xl font-semiblod'>{formatTemperature(weatherData.current.temp_c, weatherData.current.temp_f)}</p>
                             <p>Temperature</p>
                         </div>
                         </div>
@@ -76,11 +95,11 @@ const Weather = () => {
                         <div className='w-full flex flex-col space-y-2 font-semibold'>
                             <div className='flex items-center'>
                                 &nbsp;&nbsp;&nbsp;&nbsp;<i className='fas fa-thermometer-half'></i>
-                                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Temperature: {weatherData.current.temp_c}°C / {weatherData.current.temp_f}°F</p>
+                                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Temperature: {formatTemperature(weatherData.current.temp_c, weatherData.current.temp_f)}</p>
                             </div>
                             <div className='flex items-center'>
                                 &nbsp;&nbsp;&nbsp;&nbsp;<i className='fas fa-thermometer-three-quarters'></i>
-                                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Feels Like: {weatherData.current.feelslike_c}°C / {weatherData.current.feelslike_f}°F</p>
+                                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Feels Like: {formatTemperature(weatherData.current.feelslike_c, weatherData.current.feelslike_f)}</p>
                             </div>
                             <div className='flex items-center'>
                                 &nbsp;&nbsp;&nbsp;&nbsp;<i className='fas fa-wind'></i>
@@ -104,15 +123,15 @@ const Weather = () => {
                             </div>
                             <div className='flex items-center'>
                                 &nbsp;&nbsp;&nbsp;&nbsp;<i className='fas fa-temperature-low'></i>
-                                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Wind Chill: {weatherData.current.windchill_c}°C / {weatherData.current.windchill_f}°F</p>
+                                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Wind Chill: {formatTemperature(weatherData.current.windchill_c, weatherData.current.windchill_f)}</p>
                             </div>
                             <div className='flex items-center'>
                                 &nbsp;&nbsp;&nbsp;&nbsp;<i className='fas fa-temperature-high'></i>
-                                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Heat Index: {weatherData.current.heatindex_c}°C / {weatherData.current.heatindex_f}°F</p>
+                                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Heat Index: {formatTemperature(weatherData.current.heatindex_c, weatherData.current.heatindex_f)}</p>
                             </div>
                             <div className='flex items-center'>
                                 &nbsp;&nbsp;&nbsp;&nbsp;<i className='fas fa-dewpoint'></i>
-                                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dew Point: {weatherData.current.dewpoint_c}°C / {weatherData.current.dewpoint_f}°F</p>
+                                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dew Point: {formatTemperature(weatherData.current.dewpoint_c, weatherData.current.dewpoint_f)}</p>
                             </div>
                             <div className='flex items-center'>
                                 &nbsp;&nbsp;&nbsp;&nbsp;<i className='fas fa-eye'></i>
